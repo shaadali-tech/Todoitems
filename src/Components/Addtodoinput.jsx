@@ -1,37 +1,35 @@
-import { useState } from "react";
+import { useContext, useRef } from "react";
+import { TodoItemsContext } from "../store/addtodo-store";
 
-const Addtodoinput = ({ onnewtodoadded }) => {
-  const [todoname, settodoname] = useState();
-  const [deadline, setdeadline] = useState();
+const Addtodoinput = () => {
+  const contextobj = useContext(TodoItemsContext);
+  const onnewtodoadded = contextobj.onnewtodoadded;
+  const todonameelement = useRef(0);
+  const deadlineelement = useRef(0);
 
-  const handlenamechange = (event) => {
-    settodoname(event.target.value);
-  };
-
-  const handledatechange = (event) => {
-    setdeadline(event.target.value);
-  };
-
-  const handleaddclick = () => {
+  const handleaddclick = (event) => {
+    event.preventDefault();
+    const todoname = todonameelement.current.value;
+    const deadline = deadlineelement.current.value;
+    todonameelement.current.value = "";
+    deadlineelement.current.value = "";
     onnewtodoadded(todoname, deadline);
-    settodoname("");
-    setdeadline("");
   };
 
   return (
-    <div class="row shaadrow">
+    <form class="row shaadrow" onSubmit={handleaddclick}>
       <div class="col-4">
-        <input type="text" placeholder="Add todo" onChange={handlenamechange} />
+        <input type="text" placeholder="Add todo" ref={todonameelement} />
       </div>
       <div class="col-4">
-        <input type="date" onChange={handledatechange} />
+        <input type="date" ref={deadlineelement} />
       </div>
       <div class="col-2">
-        <button type="button" class="btn btn-success" onClick={handleaddclick}>
+        <button type="submit" class="btn btn-success">
           Add
         </button>
       </div>
-    </div>
+    </form>
   );
 };
 

@@ -4,6 +4,7 @@ import Addtodoinput from "./Components/addtodoinput";
 import Header from "./Components/Header";
 import Todoitems from "./Components/Todoitems";
 import Welcomemessage from "./Components/Welcomemessage";
+import { TodoItemsContext } from "./store/addtodo-store";
 
 function App() {
   let initialtodoitems = [];
@@ -19,17 +20,22 @@ function App() {
     setTodoitems(newtodoitems);
   };
   return (
-    <center>
-      <Header></Header>
-      <div class="container text-center">
-        <Addtodoinput onnewtodoadded={onnewtodoadded}></Addtodoinput>
-        <Welcomemessage todoitems={todoitems}></Welcomemessage>
-        <Todoitems
-          addtodo={todoitems}
-          ondeleteitem={handledeleteitem}
-        ></Todoitems>
-      </div>
-    </center>
+    <TodoItemsContext.Provider
+      value={{
+        todoitems: todoitems,
+        onnewtodoadded: onnewtodoadded,
+        handledeleteitem: handledeleteitem,
+      }}
+    >
+      <center>
+        <Header></Header>
+        <div class="container text-center">
+          <Addtodoinput></Addtodoinput>
+          <Welcomemessage></Welcomemessage>
+          <Todoitems></Todoitems>
+        </div>
+      </center>
+    </TodoItemsContext.Provider>
   );
 }
 

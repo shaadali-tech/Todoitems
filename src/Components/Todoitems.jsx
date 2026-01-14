@@ -1,6 +1,10 @@
+import { useContext } from "react";
 import Additems from "./additmes";
+import { TodoItemsContext } from "../store/addtodo-store";
 
-const Todoitems = ({ addtodo, ondeleteitem }) => {
+const Todoitems = ({ ondeleteitem }) => {
+  const contextobj = useContext(TodoItemsContext);
+  const addtodo = contextobj.todoitems;
   return (
     <>
       {addtodo.map((item) => (

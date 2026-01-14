@@ -1,6 +1,10 @@
-const Additems = ({ itemname, dateitem, ondeleteitem }) => {
+import { TodoItemsContext } from "../store/addtodo-store";
+import { useContext } from "react";
+const Additems = ({ itemname, dateitem }) => {
+  const contextobj = useContext(TodoItemsContext);
+  const handledeleteitem = contextobj.handledeleteitem;
   const deletebutton = () => {
-    ondeleteitem(itemname);
+    handledeleteitem(itemname);
   };
 
   return (

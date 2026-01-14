@@ -1,8 +1,12 @@
+import { TodoItemsContext } from "../store/addtodo-store";
 import styles from "./Welcomemessage.module.css";
+import { useContext } from "react";
 
-const Welcomemessage = ({ todoitems }) => {
+const Welcomemessage = () => {
+  const contextobj = useContext(TodoItemsContext);
+  const addtodo = contextobj.todoitems;
   return (
-    todoitems.length == 0 && <p className={styles.message}> Enjoy Your Day!</p>
+    addtodo.length == 0 && <p className={styles.message}> Enjoy Your Day!</p>
   );
 };
 
